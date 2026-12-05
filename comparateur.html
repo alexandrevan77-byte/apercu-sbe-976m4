@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Comparateur Ordinateur &amp; Mobiles — Sud Bateau École</title>
+  <title>Aperçu Ordinateur &amp; Mobile — Sud Bateau École</title>
   <link rel="icon" type="image/png" href="assets/logo-sud-bateau-ecole.png" />
   <style>
     :root {
@@ -70,9 +70,8 @@
       </div>
       <div class="controls">
         <div class="seg" role="group" aria-label="Format d'écran">
-          <button type="button" id="btn-desktop">Ordinateur</button>
-          <button type="button" id="btn-mobile-v2">Mobile — Tiroir</button>
-          <button type="button" id="btn-mobile-v3" class="active">Mobile — Appli</button>
+          <button type="button" id="btn-desktop" class="active">Ordinateur</button>
+          <button type="button" id="btn-mobile">Mobile</button>
         </div>
         <div class="seg pages" role="group" aria-label="Page à afficher">
           <button type="button" class="active" data-page="site">Site Web</button>
@@ -80,9 +79,9 @@
         </div>
       </div>
     </header>
-    <main class="stage mobile-mode" id="stage">
+    <main class="stage" id="stage">
       <div class="frame-shell">
-        <iframe id="preview-frame" src="index.html?mobile=v3" title="Aperçu Sud Bateau École"></iframe>
+        <iframe id="preview-frame" src="index.html?v=2" title="Aperçu Sud Bateau École"></iframe>
       </div>
     </main>
   </div>
@@ -90,39 +89,27 @@
     const stage = document.getElementById("stage");
     const frame = document.getElementById("preview-frame");
     const btnDesktop = document.getElementById("btn-desktop");
-    const btnMobileV2 = document.getElementById("btn-mobile-v2");
-    const btnMobileV3 = document.getElementById("btn-mobile-v3");
+    const btnMobile = document.getElementById("btn-mobile");
     const pageBtns = document.querySelectorAll("[data-page]");
-    let currentDevice = "mobile-v3";
+    let currentDevice = "desktop";
     let currentPage = "site";
 
     function loadFrame() {
-      if (currentPage === "mentions") {
-        frame.src = `mentions-legales.html?v=${Date.now()}`;
-        return;
-      }
-      if (currentDevice === "mobile-v2") {
-        frame.src = `tiroir.html?mobile=v2&v=${Date.now()}`;
-      } else if (currentDevice === "mobile-v3") {
-        frame.src = `index.html?mobile=v3&v=${Date.now()}`;
-      } else {
-        frame.src = `index.html?v=${Date.now()}`;
-      }
+      const target = currentPage === "mentions" ? "mentions-legales.html" : "index.html";
+      frame.src = `${target}?v=${Date.now()}`;
     }
 
     function setDevice(mode) {
       currentDevice = mode;
-      const isMobile = mode !== "desktop";
+      const isMobile = mode === "mobile";
       stage.classList.toggle("mobile-mode", isMobile);
-      btnDesktop.classList.toggle("active", mode === "desktop");
-      btnMobileV2.classList.toggle("active", mode === "mobile-v2");
-      btnMobileV3.classList.toggle("active", mode === "mobile-v3");
+      btnDesktop.classList.toggle("active", !isMobile);
+      btnMobile.classList.toggle("active", isMobile);
       loadFrame();
     }
 
     btnDesktop.addEventListener("click", () => setDevice("desktop"));
-    btnMobileV2.addEventListener("click", () => setDevice("mobile-v2"));
-    btnMobileV3.addEventListener("click", () => setDevice("mobile-v3"));
+    btnMobile.addEventListener("click", () => setDevice("mobile"));
 
     pageBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
