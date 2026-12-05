@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Comparateur Ordinateur &amp; Mobiles — Sud Bateau École</title>
+  <link rel="icon" type="image/png" href="assets/logo-sud-bateau-ecole.png" />
+  <style>
+    :root {
+      --abyss: #071726;
+      --teal: #0b7a75;
+      --gold: #e4c57c;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #101824;
+      color: #ffffff;
+    }
+    .app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 9px 16px; background: var(--abyss);
+      border-bottom: 1px solid var(--border); flex-wrap: wrap; flex-shrink: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 700; }
+    .brand img { width: 24px; height: 24px; border-radius: 5px; background: #fff; padding: 2px; object-fit: contain; }
+    .pill-priv {
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--gold); background: rgba(228, 197, 124, 0.14);
+      border: 1px solid rgba(228, 197, 124, 0.35); padding: 2px 7px; border-radius: 4px;
+    }
+    .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .seg {
+      display: inline-flex; background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border); border-radius: 7px; padding: 3px; gap: 3px;
+    }
+    .seg button {
+      border: none; background: transparent; color: rgba(255, 255, 255, 0.78);
+      padding: 6px 12px; border-radius: 5px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
+    }
+    .seg button.active { background: var(--teal); color: #ffffff; }
+    .seg.pages button.active { background: rgba(255, 255, 255, 0.18); color: #ffffff; }
+    .stage {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; background: radial-gradient(circle at top, #172638 0%, #0d1520 75%); padding: 0;
+    }
+    .stage.mobile-mode { padding: 16px; }
+    .frame-shell { width: 100%; height: 100%; background: #ffffff; overflow: hidden; }
+    .stage.mobile-mode .frame-shell {
+      width: 390px; max-width: 100%; height: min(844px, 100%);
+      border-radius: 34px; border: 8px solid #1e293b;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+    iframe { width: 100%; height: 100%; border: none; display: block; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="toolbar">
+      <div class="brand">
+        <img src="assets/logo-sud-bateau-ecole.png" alt="Logo" />
+        <span>Sud Bateau École</span>
+        <span class="pill-priv">Aperçu privé</span>
+      </div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Format d'écran">
+          <button type="button" id="btn-desktop">Ordinateur</button>
+          <button type="button" id="btn-mobile-v2">Mobile — Tiroir</button>
+          <button type="button" id="btn-mobile-v3" class="active">Mobile — Appli</button>
+        </div>
+        <div class="seg pages" role="group" aria-label="Page à afficher">
+          <button type="button" class="active" data-page="site">Site Web</button>
+          <button type="button" data-page="mentions">Mentions légales</button>
+        </div>
+      </div>
+    </header>
+    <main class="stage mobile-mode" id="stage">
+      <div class="frame-shell">
+        <iframe id="preview-frame" src="index.html?mobile=v3" title="Aperçu Sud Bateau École"></iframe>
+      </div>
+    </main>
+  </div>
+  <script>
+    const stage = document.getElementById("stage");
+    const frame = document.getElementById("preview-frame");
+    const btnDesktop = document.getElementById("btn-desktop");
+    const btnMobileV2 = document.getElementById("btn-mobile-v2");
+    const btnMobileV3 = document.getElementById("btn-mobile-v3");
+    const pageBtns = document.querySelectorAll("[data-page]");
+    let currentDevice = "mobile-v3";
+    let currentPage = "site";
+
+    function loadFrame() {
+      if (currentPage === "mentions") {
+        frame.src = `mentions-legales.html?v=${Date.now()}`;
+        return;
+      }
+      if (currentDevice === "mobile-v2") {
+        frame.src = `tiroir.html?mobile=v2&v=${Date.now()}`;
+      } else if (currentDevice === "mobile-v3") {
+        frame.src = `index.html?mobile=v3&v=${Date.now()}`;
+      } else {
+        frame.src = `index.html?v=${Date.now()}`;
+      }
+    }
+
+    function setDevice(mode) {
+      currentDevice = mode;
+      const isMobile = mode !== "desktop";
+      stage.classList.toggle("mobile-mode", isMobile);
+      btnDesktop.classList.toggle("active", mode === "desktop");
+      btnMobileV2.classList.toggle("active", mode === "mobile-v2");
+      btnMobileV3.classList.toggle("active", mode === "mobile-v3");
+      loadFrame();
+    }
+
+    btnDesktop.addEventListener("click", () => setDevice("desktop"));
+    btnMobileV2.addEventListener("click", () => setDevice("mobile-v2"));
+    btnMobileV3.addEventListener("click", () => setDevice("mobile-v3"));
+
+    pageBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentPage = btn.dataset.page;
+        pageBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        loadFrame();
+      });
+    });
+  </script>
+</body>
+</html>
