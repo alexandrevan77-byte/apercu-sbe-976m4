@@ -2941,6 +2941,136 @@
         gap: 10px;
       }
     }
+
+    /* === Year-End Promo (-15% Permis Côtier · Dec 10–31) === */
+    .promo-ribbon {
+      background: linear-gradient(90deg, #071929 0%, #0d2b44 50%, #071929 100%);
+      border-bottom: 1px solid rgba(201, 163, 94, 0.36);
+      color: #f6efe2;
+      font-size: 12.5px;
+      line-height: 1.4;
+      position: relative;
+      z-index: 45;
+    }
+
+    .promo-ribbon-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      padding: 8px 0;
+      text-align: center;
+    }
+
+    .promo-badge-top {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--brass);
+      color: #071929;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .promo-ribbon-text {
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 500;
+    }
+
+    .promo-ribbon-text strong {
+      color: var(--brass-bright);
+      font-weight: 700;
+    }
+
+    .promo-ribbon-cta {
+      color: var(--brass-bright);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(228, 197, 124, 0.45);
+      padding-bottom: 1px;
+      white-space: nowrap;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .promo-ribbon-cta:hover {
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .kpi-old,
+    .offer-old,
+    .fee-old,
+    .gift-old {
+      text-decoration: line-through;
+      opacity: 0.56;
+      font-weight: 600;
+      margin-left: 5px;
+    }
+
+    .kpi-old {
+      font-size: 0.56em;
+    }
+
+    .offer-old {
+      font-size: 0.68em;
+      color: var(--muted);
+    }
+
+    .fee-old {
+      font-size: 0.52em;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .gift-old {
+      font-size: 0.85em;
+      margin-left: 3px;
+    }
+
+    .pricing-kicker-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .promo-pill-inline {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(201, 163, 94, 0.16);
+      border: 1px solid rgba(201, 163, 94, 0.48);
+      color: var(--brass-bright);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .promo-hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 680px) {
+      .promo-ribbon {
+        font-size: 11.5px;
+      }
+
+      .promo-ribbon-inner {
+        padding: 7px 0;
+        gap: 5px 8px;
+      }
+
+      .promo-ribbon-cta {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2959,6 +3089,17 @@
         <span class="dot-live" id="status-dot"></span>
         <span id="status-text">Ouvert 7j/7 · 8h30 – 20h00 (heure de Mayotte)</span>
       </div>
+    </div>
+  </div>
+
+  <!-- Offre de fin d'année (-15 % Permis côtier · 10 au 31 déc., masquée auto le 1er janv.) -->
+  <div class="promo-ribbon tabular" id="promo-ribbon" role="region" aria-label="Offre de fin d’année">
+    <div class="container promo-ribbon-inner">
+      <span class="promo-badge-top">Offre fin d’année · −15 %</span>
+      <span class="promo-ribbon-text">
+        Permis côtier à <strong>323&nbsp;€</strong> au lieu de 380&nbsp;€ du <strong>10 au 31 décembre</strong> · Bon cadeau inclus
+      </span>
+      <a href="#permis" class="promo-ribbon-cta">En profiter →</a>
     </div>
   </div>
 
@@ -3007,8 +3148,8 @@
 
           <div class="hero-kpis tabular">
             <div>
-              <span class="kpi-val">380 €</span>
-              <span class="kpi-lbl">Permis · 2× sans frais</span>
+              <span class="kpi-val" id="hero-kpi-permis">323 €<s class="kpi-old">380 €</s></span>
+              <span class="kpi-lbl" id="hero-kpi-permis-lbl">−15 % (10–31 déc.) · 2× sans frais</span>
             </div>
             <div>
               <span class="kpi-val">5 h + 2 h</span>
@@ -3047,18 +3188,18 @@
           <form class="booking-body" id="booking-form">
             <div class="offer-summary tabular" id="offer-summary">
               <div class="offer-head">
-                <strong>380 €</strong>
-                <span class="offer-badge">2× sans frais · 1er min. 250 €</span>
+                <strong>323 €<s class="offer-old">380 €</s></strong>
+                <span class="offer-badge">−15 % fin d’année (10–31 déc.)</span>
               </div>
-              <div class="offer-detail">Hors frais annexes : timbre fiscal 78 € + examen du code 30 €</div>
+              <div class="offer-detail">Tarif promo 323 € au lieu de 380 € · Hors timbre 78 € + code 30 €</div>
             </div>
 
             <div class="form-row" id="dynamic-fields">
               <div class="field">
                 <label for="opt-1" id="lbl-1">Règlement souhaité</label>
                 <select id="opt-1">
-                  <option value="En 1 fois (380 €)">En 1 fois (380 €)</option>
-                  <option value="En 2 fois sans frais (1er versement min. 250 €, solde 130 €)">2× sans frais (min. 250 € + 130 €)</option>
+                  <option value="En 1 fois — 323 € (offre −15 % du 10 au 31 déc.)">En 1 fois — 323 € (−15 %)</option>
+                  <option value="En 2 fois sans frais — 200 € + 123 € (offre −15 % du 10 au 31 déc.)">2× sans frais (200 € + 123 €)</option>
                 </select>
               </div>
               <div class="field">
@@ -3241,14 +3382,17 @@
         <!-- Streamlined Horizontal Dark Pricing Strip -->
         <aside class="permis-pricing-bar tabular" aria-label="Tarif et inscription permis côtier">
           <div class="pricing-col-left">
-            <span class="pricing-kicker">Forfait permis côtier</span>
+            <div class="pricing-kicker-row">
+              <span class="pricing-kicker">Forfait permis côtier</span>
+              <span class="promo-pill-inline" id="permis-promo-pill">−15 % · 10 au 31 déc.</span>
+            </div>
             <div class="pay-toggle" role="group" aria-label="Mode de règlement">
               <button type="button" class="pay-btn active" data-pay="1x">Paiement 1×</button>
               <button type="button" class="pay-btn" data-pay="2x">2× sans frais</button>
             </div>
             <div class="pricing-amount">
-              <span class="fee-num" id="fee-val">380&nbsp;€</span>
-              <span class="fee-note" id="fee-desc">Règlement en une fois · Formation complète</span>
+              <span class="fee-num" id="fee-val">323&nbsp;€<s class="fee-old">380&nbsp;€</s></span>
+              <span class="fee-note" id="fee-desc">Offre fin d’année (−15 % du 10 au 31 déc.) · Économisez 57&nbsp;€</span>
             </div>
           </div>
 
@@ -3462,9 +3606,9 @@
       <div class="container">
         <div class="gift-strip tabular">
           <div>
-            <span class="gift-kicker">Idée cadeau · Mayotte</span>
+            <span class="gift-kicker" id="gift-kicker">Idée cadeau · Offre fin d’année −15 %</span>
             <h3>Offrez un bon cadeau en mer</h3>
-            <p>Anniversaire, fêtes, arrivée ou départ : bon cadeau personnalisé pour le permis côtier (380&nbsp;€) ou une sortie à bord de Moana (150&nbsp;€ ½&nbsp;j. · 300&nbsp;€ journée).</p>
+            <p id="gift-strip-desc">Fêtes de fin d’année, anniversaire ou départ : bon cadeau personnalisé pour le permis côtier à <strong>323&nbsp;€</strong> au lieu de 380&nbsp;€ (du 10 au 31 déc.) ou une sortie à bord de Moana (150&nbsp;€ ½&nbsp;j. · 300&nbsp;€ journée).</p>
           </div>
           <button type="button" class="btn btn-navy" id="btn-open-gift">
             Composer un bon cadeau →
@@ -3689,19 +3833,19 @@
           <span>Bon cadeau · Sud Bateau École</span>
           <span>Mayotte</span>
         </div>
-        <div class="vp-gift" id="vp-gift">Permis bateau — 380 €</div>
+        <div class="vp-gift" id="vp-gift">Permis bateau — 323 € (−15 %)</div>
         <div class="vp-meta">
           <span id="vp-recipient">Pour : <strong>prénom au choix</strong></span>
-          <span id="vp-occasion">Anniversaire</span>
+          <span id="vp-occasion">Fêtes / Noël</span>
         </div>
       </div>
 
       <div class="field">
         <label>Que souhaitez-vous offrir ?</label>
         <div class="gift-choice-grid tabular" role="radiogroup" aria-label="Cadeau choisi">
-          <button type="button" class="gift-choice active" data-gift="Permis bateau (380 €)" data-label="Permis bateau — 380 €">
+          <button type="button" class="gift-choice active" id="gift-choice-permis" data-gift="Permis bateau — Offre fin d’année −15 % (323 € au lieu de 380 €, du 10 au 31 déc.)" data-label="Permis bateau — 323 € (−15 %)">
             <strong>Permis bateau</strong>
-            <span>380 €</span>
+            <span id="gift-permis-price">323 €<s class="gift-old">380 €</s></span>
           </button>
           <button type="button" class="gift-choice" data-gift="Sortie bateau Moana ½ journée (150 €)" data-label="Sortie Moana ½ j. — 150 €">
             <strong>Moana ½ j.</strong>
@@ -3728,8 +3872,8 @@
       <div class="field">
         <label for="gift-occasion">Pour quelle occasion ?</label>
         <select id="gift-occasion">
-          <option value="Anniversaire">Anniversaire</option>
           <option value="Fêtes / Noël">Fêtes / Noël</option>
+          <option value="Anniversaire">Anniversaire</option>
           <option value="Arrivée ou départ de Mayotte">Arrivée ou départ de Mayotte</option>
           <option value="Réussite / Diplôme">Réussite / Diplôme</option>
           <option value="Juste pour faire plaisir">Juste pour faire plaisir</option>
@@ -3794,9 +3938,50 @@
       }
     } catch (_) {}
 
+    // 1b. Offre fin d'année (-15 % Permis côtier du 10 au 31 déc. 2026 — s'éteint auto le 1er janv. 2027, heure Mayotte)
+    const isYearEndPromo = Date.now() <= new Date("2026-12-31T23:59:59+03:00").getTime();
+
+    if (!isYearEndPromo) {
+      const promoRibbon = document.getElementById("promo-ribbon");
+      const permisPromoPill = document.getElementById("permis-promo-pill");
+      const heroKpiPermis = document.getElementById("hero-kpi-permis");
+      const heroKpiPermisLbl = document.getElementById("hero-kpi-permis-lbl");
+      const feeValInit = document.getElementById("fee-val");
+      const feeDescInit = document.getElementById("fee-desc");
+      const giftKicker = document.getElementById("gift-kicker");
+      const giftStripDesc = document.getElementById("gift-strip-desc");
+      const giftChoicePermis = document.getElementById("gift-choice-permis");
+      const giftPermisPrice = document.getElementById("gift-permis-price");
+      const vpGiftInit = document.getElementById("vp-gift");
+
+      if (promoRibbon) promoRibbon.classList.add("promo-hidden");
+      if (permisPromoPill) permisPromoPill.classList.add("promo-hidden");
+      if (heroKpiPermis) heroKpiPermis.textContent = "380 €";
+      if (heroKpiPermisLbl) heroKpiPermisLbl.textContent = "Permis · 2× sans frais";
+      if (feeValInit) feeValInit.textContent = "380\u00A0€";
+      if (feeDescInit) feeDescInit.textContent = "Règlement en une fois · Formation complète";
+      if (giftKicker) giftKicker.textContent = "Idée cadeau · Mayotte";
+      if (giftStripDesc) giftStripDesc.innerHTML = "Anniversaire, fêtes, arrivée ou départ : bon cadeau personnalisé pour le permis côtier (380&nbsp;€) ou une sortie à bord de Moana (150&nbsp;€ ½&nbsp;j. · 300&nbsp;€ journée).";
+      if (giftChoicePermis) {
+        giftChoicePermis.dataset.gift = "Permis bateau (380 €)";
+        giftChoicePermis.dataset.label = "Permis bateau — 380 €";
+      }
+      if (giftPermisPrice) giftPermisPrice.textContent = "380 €";
+      if (vpGiftInit) vpGiftInit.textContent = "Permis bateau — 380 €";
+    }
+
     // 2. Interactive Booking Configurator -> Pre-filled WhatsApp Request
     const SERVICE_CONFIG = {
-      permis: {
+      permis: isYearEndPromo ? {
+        title: "Permis côtier — Offre fin d’année −15 % (10 au 31 déc.)",
+        price: '323 €<s class="offer-old">380 €</s>',
+        badge: "−15 % fin d’année (10–31 déc.)",
+        note: "Tarif promo 323 € au lieu de 380 € · Hors timbre 78 € + code 30 €",
+        l1: "Règlement souhaité",
+        o1: ["En 1 fois — 323 € (offre −15 % du 10 au 31 déc.)", "En 2 fois sans frais — 200 € + 123 € (offre −15 % du 10 au 31 déc.)"],
+        l2: "Disponibilités",
+        o2: ["Dès que possible", "En semaine", "Le week-end"],
+      } : {
         title: "Permis côtier",
         price: "380 €",
         badge: "2× sans frais · 1er min. 250 €",
@@ -3848,6 +4033,7 @@
     }
 
     btabs.forEach((b) => b.addEventListener("click", () => setService(b.dataset.service)));
+    setService("permis");
 
     function jumpToBooking(key) {
       setService(key);
@@ -3951,7 +4137,9 @@
     const giftSubmitBtn = document.getElementById("gift-submit-btn");
     const giftFootText = document.getElementById("gift-foot-text");
     const giftAltSend = document.getElementById("gift-alt-send");
-    let selectedGift = "Permis bateau (380 €)";
+    let selectedGift = isYearEndPromo
+      ? "Permis bateau — Offre fin d’année −15 % (323 € au lieu de 380 €, du 10 au 31 déc.)"
+      : "Permis bateau (380 €)";
 
     function syncGiftChannelLabels() {
       if (!giftSubmitBtn || !giftFootText || !giftAltSend) return;
@@ -4055,12 +4243,22 @@
     payBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         payBtns.forEach((b) => b.classList.toggle("active", b === btn));
-        if (btn.dataset.pay === "2x") {
-          feeVal.textContent = "250\u00A0€ + 130\u00A0€";
-          feeDesc.textContent = "Total 380\u00A0€ · 1er versement min. 250\u00A0€";
+        if (isYearEndPromo) {
+          if (btn.dataset.pay === "2x") {
+            feeVal.innerHTML = '200&nbsp;€ + 123&nbsp;€';
+            feeDesc.textContent = "Total 323\u00A0€ au lieu de 380\u00A0€ · 2× sans frais (10–31 déc.)";
+          } else {
+            feeVal.innerHTML = '323&nbsp;€<s class="fee-old">380&nbsp;€</s>';
+            feeDesc.textContent = "Offre fin d’année (−15 % du 10 au 31 déc.) · Économisez 57\u00A0€";
+          }
         } else {
-          feeVal.textContent = "380\u00A0€";
-          feeDesc.textContent = "Règlement en une fois · Formation complète";
+          if (btn.dataset.pay === "2x") {
+            feeVal.textContent = "250\u00A0€ + 130\u00A0€";
+            feeDesc.textContent = "Total 380\u00A0€ · 1er versement min. 250\u00A0€";
+          } else {
+            feeVal.textContent = "380\u00A0€";
+            feeDesc.textContent = "Règlement en une fois · Formation complète";
+          }
         }
       });
     });
