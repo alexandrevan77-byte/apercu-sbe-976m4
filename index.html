@@ -4589,23 +4589,60 @@
     const spotDesc = document.getElementById("spot-desc");
     const spotCoord = document.getElementById("spot-coord");
 
+    // Preload & decode all 7 lagoon photos quietly so clicks switch instantaneously
+    const spotCache = {};
+    function preloadSpots() {
+      Object.entries(SPOTS).forEach(([key, s]) => {
+        const im = new Image();
+        im.decoding = "async";
+        im.src = s.img;
+        if (im.decode) im.decode().catch(() => {});
+        spotCache[key] = im;
+      });
+    }
+    if (document.readyState === "complete") {
+      preloadSpots();
+    } else {
+      window.addEventListener("load", preloadSpots, { once: true });
+    }
+
+    let spotReqId = 0;
     spotBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const s = SPOTS[btn.dataset.spot];
+        const key = btn.dataset.spot;
+        const s = SPOTS[key];
+        if (!s) return;
+        const reqId = ++spotReqId;
         spotBtns.forEach((b) => b.classList.toggle("active", b === btn));
         if (window.innerWidth <= 980) {
           btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
         }
-        spotImg.classList.add("fading");
-        setTimeout(() => {
+        spotTitle.textContent = s.title;
+        spotDesc.textContent = s.desc;
+        spotCoord.textContent = s.coord;
+
+        const cached = spotCache[key] || (() => {
+          const im = new Image();
+          im.src = s.img;
+          spotCache[key] = im;
+          return im;
+        })();
+
+        const applySpotImg = () => {
+          if (reqId !== spotReqId) return;
           spotImg.src = s.img;
           spotImg.alt = s.title;
-          spotTitle.textContent = s.title;
-          spotDesc.textContent = s.desc;
-          spotCoord.textContent = s.coord;
-          spotImg.onload = () => spotImg.classList.remove("fading");
-          setTimeout(() => spotImg.classList.remove("fading"), 120);
-        }, 140);
+          spotImg.classList.remove("fading");
+        };
+
+        if (cached.complete && cached.naturalWidth > 0) {
+          applySpotImg();
+        } else {
+          spotImg.classList.add("fading");
+          const finish = () => applySpotImg();
+          cached.addEventListener("load", finish, { once: true });
+          cached.addEventListener("error", finish, { once: true });
+        }
       });
     });
 
