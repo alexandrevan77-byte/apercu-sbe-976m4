@@ -745,6 +745,14 @@
       transition: transform 0.55s ease;
     }
 
+    .editorial-photo.photo-eleves {
+      aspect-ratio: 4 / 3;
+    }
+
+    .editorial-photo.photo-eleves img {
+      object-position: center 44%;
+    }
+
     .editorial-photo:hover img {
       transform: scale(1.03);
     }
@@ -1078,11 +1086,13 @@
 
     .trainer-photo {
       position: relative;
-      border-radius: 10px;
+      border-radius: 8px;
       overflow: hidden;
       background: var(--navy);
       border: 1px solid var(--border);
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 4 / 4.4;
+      max-height: 490px;
+      width: 100%;
       box-shadow: 0 18px 38px rgba(5, 19, 32, 0.12);
     }
 
@@ -1090,7 +1100,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 20%;
+      object-position: center 14%;
     }
 
     .trainer-photo figcaption {
@@ -1549,8 +1559,15 @@
       align-items: stretch;
     }
 
+    .moana-media-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     .moana-media {
       position: relative;
+      flex: 1;
       border-radius: var(--r);
       overflow: hidden;
       min-height: 330px;
@@ -1562,6 +1579,58 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 50%;
+      transition: opacity 0.22s ease;
+    }
+
+    .moana-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .moana-thumb {
+      position: relative;
+      height: 70px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: var(--navy);
+      padding: 0;
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .moana-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0.78;
+      transition: opacity 0.18s ease;
+    }
+
+    .moana-thumb span {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 14px 8px 5px;
+      background: linear-gradient(to top, rgba(5, 19, 32, 0.88), transparent);
+      color: #ffffff;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: left;
+      line-height: 1.1;
+    }
+
+    .moana-thumb:hover img,
+    .moana-thumb.active img {
+      opacity: 1;
+    }
+
+    .moana-thumb.active {
+      border-color: var(--teal);
+      box-shadow: 0 6px 16px rgba(11, 122, 117, 0.22);
     }
 
     .moana-badge {
@@ -3361,8 +3430,8 @@
 
           <!-- Right: Two Authentic Action Photos (Students on Boat + Jet-Ski in Lagoon) -->
           <div class="permis-media-stack">
-            <figure class="editorial-photo">
-              <img src="assets/preview-formation-eleves.jpg" alt="Formateur accompagnant ses élèves à la barre sur un bateau dans le lagon de Mayotte" />
+            <figure class="editorial-photo photo-eleves">
+              <img src="assets/formation-eleves-reel.jpg" alt="Ben Razaka Clément accompagnant ses élèves à la barre sur le bateau dans le lagon de Mayotte" />
               <figcaption>
                 Pratique à la barre en mer
                 <span>En petit groupe</span>
@@ -3431,7 +3500,7 @@
 
         <div class="trainer-showcase">
           <figure class="trainer-photo">
-            <img src="assets/preview-formateur-bateau.jpg" alt="Ben Razaka Clément, formateur permis bateau agréé à la barre dans le lagon de Mayotte" />
+            <img src="assets/formateur-ben.jpg" alt="Ben Razaka Clément, formateur permis bateau agréé à la barre dans le lagon de Mayotte" />
           </figure>
 
           <div class="trainer-content">
@@ -3474,12 +3543,28 @@
         </div>
 
         <div class="moana-grid">
-          <div class="moana-media">
-            <img src="assets/bateau-client-pro.jpg?v=2" alt="Bateau Moana immatriculé DI BI7348 avec moteur Mercury 115 ch dans le lagon de Mayotte" />
-            <span class="moana-badge">Moana · DI BI7348 · 6 places max</span>
-            <div class="moana-caption tabular">
-              <span>Départ Mamoudzou · Petite&#8209;Terre · Bambo&#8209;Est</span>
-              <strong>150&nbsp;€ ½&nbsp;j. · 300&nbsp;€ journée</strong>
+          <div class="moana-media-col">
+            <div class="moana-media">
+              <img id="moana-main-img" src="assets/bateau-client-pro.jpg?v=2" alt="Bateau Moana immatriculé DI BI7348 avec moteur Mercury 115 ch dans le lagon de Mayotte" />
+              <span class="moana-badge">Moana · DI BI7348 · 6 places max</span>
+              <div class="moana-caption tabular">
+                <span>Départ Mamoudzou · Petite&#8209;Terre · Bambo&#8209;Est</span>
+                <strong>150&nbsp;€ ½&nbsp;j. · 300&nbsp;€ journée</strong>
+              </div>
+            </div>
+            <div class="moana-thumbs" role="tablist" aria-label="Photos du bateau Moana">
+              <button type="button" class="moana-thumb active" data-src="assets/bateau-client-pro.jpg?v=2" data-pos="center 50%" data-alt="Bateau Moana immatriculé DI BI7348 avec moteur Mercury 115 ch dans le lagon de Mayotte">
+                <img src="assets/bateau-client-pro.jpg?v=2" alt="" />
+                <span>Vue extérieure</span>
+              </button>
+              <button type="button" class="moana-thumb" data-src="assets/moana-cockpit.jpg" data-pos="center 58%" data-alt="Poste de pilotage et double siège du bateau Moana face au lagon de Mayotte">
+                <img src="assets/moana-cockpit.jpg" style="object-position: center 58%;" alt="" />
+                <span>Poste de pilotage</span>
+              </button>
+              <button type="button" class="moana-thumb" data-src="assets/moana-console-avant.jpg" data-pos="center 62%" data-alt="Banquette avant et console du bateau Moana">
+                <img src="assets/moana-console-avant.jpg" style="object-position: center 62%;" alt="" />
+                <span>Banquette avant</span>
+              </button>
             </div>
           </div>
 
@@ -4262,6 +4347,24 @@
         }
       });
     });
+
+    // 3b. Moana 3-Photo Gallery Switcher
+    const moanaMainImg = document.getElementById("moana-main-img");
+    const moanaThumbs = document.querySelectorAll(".moana-thumb");
+    if (moanaMainImg && moanaThumbs.length) {
+      moanaThumbs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          moanaThumbs.forEach((b) => b.classList.toggle("active", b === btn));
+          moanaMainImg.style.opacity = "0.25";
+          setTimeout(() => {
+            moanaMainImg.src = btn.dataset.src;
+            moanaMainImg.alt = btn.dataset.alt || moanaMainImg.alt;
+            moanaMainImg.style.objectPosition = btn.dataset.pos || "center 50%";
+            moanaMainImg.style.opacity = "1";
+          }, 120);
+        });
+      });
+    }
 
     // 3b. Mobile Permis Stepper Tabs (01 / 02 / 03)
     const pStepTabs = document.querySelectorAll(".pstep-tab");
