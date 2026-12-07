@@ -721,81 +721,71 @@
       text-underline-offset: 2px;
     }
 
-    /* Editorial Photo Stack next to Permis Timeline */
-    .permis-media-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .permis-media-duo {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .editorial-photo {
+    /* Single Horizontal Swipe Carousel next to Permis Timeline */
+    .permis-carousel {
       position: relative;
       border-radius: 8px;
       overflow: hidden;
       background: var(--navy);
       border: 1px solid var(--border);
       aspect-ratio: 4 / 3;
+      width: 100%;
+      box-shadow: 0 18px 38px rgba(5, 19, 32, 0.12);
     }
 
-    .permis-media-duo .editorial-photo {
-      aspect-ratio: 4 / 4.3;
+    .permis-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
 
-    .editorial-photo img {
+    .permis-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .permis-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: start;
+      position: relative;
+      margin: 0;
+    }
+
+    .permis-slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 25%;
-      transition: transform 0.55s ease;
+      display: block;
     }
 
-    .editorial-photo.photo-eleves img {
-      object-position: center 36%;
-    }
-
-    .permis-media-duo .editorial-photo figcaption {
-      padding: 28px 12px 10px;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
-      font-size: 12px;
-    }
-
-    .permis-media-duo .editorial-photo figcaption span {
-      font-size: 10px;
-    }
-
-    .editorial-photo:hover img {
-      transform: scale(1.03);
-    }
-
-    .editorial-photo figcaption {
+    .permis-slide figcaption {
       position: absolute;
       inset: auto 0 0 0;
-      padding: 34px 16px 12px;
-      background: linear-gradient(to top, rgba(5, 19, 32, 0.86) 0%, rgba(5, 19, 32, 0.25) 65%, transparent 100%);
+      padding: 40px 18px 14px;
+      background: linear-gradient(to top, rgba(5, 19, 32, 0.88) 0%, rgba(5, 19, 32, 0.28) 65%, transparent 100%);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       color: var(--white);
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
     }
 
-    .editorial-photo figcaption span {
+    .permis-slide figcaption span {
       font-size: 11px;
       font-weight: 700;
       color: var(--brass-bright);
       letter-spacing: 0.04em;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     /* Streamlined Horizontal Dark Pricing Strip at Bottom of #permis */
@@ -954,13 +944,7 @@
 
       .permis-layout {
         grid-template-columns: 1fr;
-        gap: 24px;
-      }
-
-      .permis-media-stack {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
+        gap: 20px;
       }
 
       .permis-pricing-bar {
@@ -1077,8 +1061,9 @@
         display: none;
       }
 
-      .permis-media-stack {
-        display: none;
+      .permis-slide figcaption {
+        padding: 32px 14px 11px;
+        font-size: 12px;
       }
 
       .permis-pricing-bar {
@@ -3497,26 +3482,26 @@
             </details>
           </div>
 
-          <!-- Right: 1+2 Editorial Photo Mosaic (Helm in Lagoon + Students with Ben + Jet-Ski) -->
-          <div class="permis-media-stack">
-            <figure class="editorial-photo">
-              <img src="assets/navigation-lagon-barre.jpg" style="object-position: center 42%;" alt="Navigatrice souriante à la barre dans le lagon de Mayotte" />
-              <figcaption>
-                Autonome à la barre en mer
-                <span>Jusqu’à 6 milles</span>
-              </figcaption>
-            </figure>
+          <!-- Right: Single Horizontal Swipe Carousel (Helm + Practice with Ben + Jet-Ski) -->
+          <div class="permis-carousel" aria-label="Aperçu de la formation permis côtier">
+            <div class="permis-track" id="permis-track">
+              <figure class="permis-slide">
+                <img src="assets/navigation-lagon-barre.jpg" style="object-position: center 42%;" alt="Navigatrice souriante à la barre dans le lagon de Mayotte" />
+                <figcaption>
+                  Autonome à la barre en mer
+                  <span>Jusqu’à 6 milles</span>
+                </figcaption>
+              </figure>
 
-            <div class="permis-media-duo">
-              <figure class="editorial-photo photo-eleves">
-                <img src="assets/formation-eleves-reel.jpg" alt="Ben Razaka Clément accompagnant ses élèves à la barre sur le bateau dans le lagon de Mayotte" />
+              <figure class="permis-slide">
+                <img src="assets/formation-eleves-reel.jpg" style="object-position: center 44%;" alt="Ben Razaka Clément accompagnant ses élèves à la barre sur le bateau dans le lagon de Mayotte" />
                 <figcaption>
                   Pratique en petit groupe
                   <span>Avec Ben à bord</span>
                 </figcaption>
               </figure>
 
-              <figure class="editorial-photo">
+              <figure class="permis-slide">
                 <img src="assets/preview-jetski-lagon.jpg" style="object-position: center 45%;" alt="Navigation en jet-ski dans le lagon turquoise de Mayotte" />
                 <figcaption>
                   Jet-ski (VNM) inclus
@@ -3524,6 +3509,16 @@
                 </figcaption>
               </figure>
             </div>
+
+            <div class="moana-dots" aria-label="Choisir une photo de formation">
+              <span class="moana-view-label tabular" id="permis-view-count">1 / 3</span>
+              <button type="button" class="moana-dot active" data-permis-index="0" aria-label="Autonome à la barre"></button>
+              <button type="button" class="moana-dot" data-permis-index="1" aria-label="Pratique en petit groupe"></button>
+              <button type="button" class="moana-dot" data-permis-index="2" aria-label="Jet-ski inclus"></button>
+            </div>
+
+            <button type="button" class="moana-nav-btn moana-nav-prev" id="permis-prev" aria-label="Photo précédente">‹</button>
+            <button type="button" class="moana-nav-btn moana-nav-next" id="permis-next" aria-label="Photo suivante">›</button>
           </div>
         </div>
 
@@ -4433,10 +4428,10 @@
       });
     });
 
-    // 3b. Moana Horizontal Swipe & Arrow Carousel
+    // 3b. Moana & Permis Horizontal Swipe & Arrow Carousels
     const moanaTrack = document.getElementById("moana-track");
-    const moanaSlides = document.querySelectorAll(".moana-slide");
-    const moanaDots = document.querySelectorAll(".moana-dot");
+    const moanaSlides = document.querySelectorAll("#moana .moana-slide");
+    const moanaDots = document.querySelectorAll("#moana .moana-dot");
     const moanaViewLabel = document.getElementById("moana-view-label");
     const moanaPrev = document.getElementById("moana-prev");
     const moanaNext = document.getElementById("moana-next");
@@ -4469,6 +4464,43 @@
           const w = moanaTrack.clientWidth || 1;
           const idx = Math.round(moanaTrack.scrollLeft / w);
           if (idx >= 0 && idx < moanaSlides.length) syncMoanaUI(idx);
+        }, 60);
+      }, { passive: true });
+    }
+
+    const permisTrack = document.getElementById("permis-track");
+    const permisSlides = document.querySelectorAll(".permis-slide");
+    const permisDots = document.querySelectorAll("[data-permis-index]");
+    const permisCount = document.getElementById("permis-view-count");
+    const permisPrev = document.getElementById("permis-prev");
+    const permisNext = document.getElementById("permis-next");
+
+    if (permisTrack && permisSlides.length) {
+      let permisIdx = 0;
+
+      function syncPermisUI(idx) {
+        permisIdx = idx;
+        permisDots.forEach((d, i) => d.classList.toggle("active", i === idx));
+        if (permisCount) permisCount.textContent = `${idx + 1} / ${permisSlides.length}`;
+      }
+
+      function goPermisSlide(idx) {
+        const next = (idx + permisSlides.length) % permisSlides.length;
+        permisTrack.scrollTo({ left: next * permisTrack.clientWidth, behavior: "smooth" });
+        syncPermisUI(next);
+      }
+
+      if (permisPrev) permisPrev.addEventListener("click", () => goPermisSlide(permisIdx - 1));
+      if (permisNext) permisNext.addEventListener("click", () => goPermisSlide(permisIdx + 1));
+      permisDots.forEach((d, i) => d.addEventListener("click", () => goPermisSlide(i)));
+
+      let permisScrollTimer = null;
+      permisTrack.addEventListener("scroll", () => {
+        clearTimeout(permisScrollTimer);
+        permisScrollTimer = setTimeout(() => {
+          const w = permisTrack.clientWidth || 1;
+          const idx = Math.round(permisTrack.scrollLeft / w);
+          if (idx >= 0 && idx < permisSlides.length) syncPermisUI(idx);
         }, 60);
       }, { passive: true });
     }
