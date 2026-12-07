@@ -1559,15 +1559,8 @@
       align-items: stretch;
     }
 
-    .moana-media-col {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
     .moana-media {
       position: relative;
-      flex: 1;
       border-radius: var(--r);
       overflow: hidden;
       min-height: 330px;
@@ -1575,62 +1568,120 @@
       border: 1px solid var(--border);
     }
 
-    .moana-media img {
+    .moana-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .moana-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .moana-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: start;
+      position: relative;
+    }
+
+    .moana-slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 50%;
-      transition: opacity 0.22s ease;
-    }
-
-    .moana-thumbs {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .moana-thumb {
-      position: relative;
-      height: 70px;
-      border-radius: 6px;
-      overflow: hidden;
-      border: 2px solid var(--border);
-      background: var(--navy);
-      padding: 0;
-      cursor: pointer;
-      transition: border-color 0.18s ease, transform 0.18s ease;
-    }
-
-    .moana-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
       display: block;
-      opacity: 0.78;
-      transition: opacity 0.18s ease;
     }
 
-    .moana-thumb span {
+    .moana-nav-btn {
       position: absolute;
-      inset: auto 0 0 0;
-      padding: 14px 8px 5px;
-      background: linear-gradient(to top, rgba(5, 19, 32, 0.88), transparent);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(5, 19, 32, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       color: #ffffff;
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .moana-nav-btn:hover {
+      background: rgba(5, 19, 32, 0.88);
+      border-color: var(--brass-bright);
+    }
+
+    .moana-nav-prev { left: 12px; }
+    .moana-nav-next { right: 12px; }
+
+    .moana-dots {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: rgba(5, 19, 32, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .moana-view-label {
       font-family: "Plus Jakarta Sans", sans-serif;
       font-size: 11px;
       font-weight: 700;
-      text-align: left;
-      line-height: 1.1;
+      color: rgba(255, 255, 255, 0.92);
+      margin-right: 4px;
+      white-space: nowrap;
     }
 
-    .moana-thumb:hover img,
-    .moana-thumb.active img {
-      opacity: 1;
+    .moana-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.38);
+      cursor: pointer;
+      transition: background 0.18s ease, width 0.18s ease;
     }
 
-    .moana-thumb.active {
-      border-color: var(--teal);
-      box-shadow: 0 6px 16px rgba(11, 122, 117, 0.22);
+    .moana-dot.active {
+      width: 18px;
+      border-radius: 999px;
+      background: var(--brass-bright);
+    }
+
+    @media (max-width: 980px) {
+      .moana-media {
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+      }
+
+      .moana-nav-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+      }
     }
 
     .moana-badge {
@@ -3543,28 +3594,34 @@
         </div>
 
         <div class="moana-grid">
-          <div class="moana-media-col">
-            <div class="moana-media">
-              <img id="moana-main-img" src="assets/bateau-client-pro.jpg?v=2" alt="Bateau Moana immatriculé DI BI7348 avec moteur Mercury 115 ch dans le lagon de Mayotte" />
-              <span class="moana-badge">Moana · DI BI7348 · 6 places max</span>
-              <div class="moana-caption tabular">
-                <span>Départ Mamoudzou · Petite&#8209;Terre · Bambo&#8209;Est</span>
-                <strong>150&nbsp;€ ½&nbsp;j. · 300&nbsp;€ journée</strong>
+          <div class="moana-media" aria-label="Galerie photos du bateau Moana">
+            <div class="moana-track" id="moana-track">
+              <div class="moana-slide" data-view="Vue extérieure">
+                <img src="assets/bateau-client-pro.jpg?v=2" alt="Bateau Moana immatriculé DI BI7348 avec moteur Mercury 115 ch dans le lagon de Mayotte" />
+              </div>
+              <div class="moana-slide" data-view="Poste de pilotage">
+                <img src="assets/moana-cockpit.jpg?v=3" alt="Poste de pilotage et double siège du bateau Moana face au lagon de Mayotte" />
+              </div>
+              <div class="moana-slide" data-view="Banquette avant">
+                <img src="assets/moana-console-avant.jpg?v=3" alt="Banquette avant et console du bateau Moana" />
               </div>
             </div>
-            <div class="moana-thumbs" role="tablist" aria-label="Photos du bateau Moana">
-              <button type="button" class="moana-thumb active" data-src="assets/bateau-client-pro.jpg?v=2" data-pos="center 50%" data-alt="Bateau Moana immatriculé DI BI7348 avec moteur Mercury 115 ch dans le lagon de Mayotte">
-                <img src="assets/bateau-client-pro.jpg?v=2" alt="" />
-                <span>Vue extérieure</span>
-              </button>
-              <button type="button" class="moana-thumb" data-src="assets/moana-cockpit.jpg" data-pos="center 58%" data-alt="Poste de pilotage et double siège du bateau Moana face au lagon de Mayotte">
-                <img src="assets/moana-cockpit.jpg" style="object-position: center 58%;" alt="" />
-                <span>Poste de pilotage</span>
-              </button>
-              <button type="button" class="moana-thumb" data-src="assets/moana-console-avant.jpg" data-pos="center 62%" data-alt="Banquette avant et console du bateau Moana">
-                <img src="assets/moana-console-avant.jpg" style="object-position: center 62%;" alt="" />
-                <span>Banquette avant</span>
-              </button>
+
+            <span class="moana-badge">Moana · DI BI7348 · 6 places max</span>
+
+            <div class="moana-dots" aria-label="Choisir une vue du bateau">
+              <span class="moana-view-label" id="moana-view-label">Vue extérieure</span>
+              <button type="button" class="moana-dot active" data-index="0" aria-label="Vue extérieure"></button>
+              <button type="button" class="moana-dot" data-index="1" aria-label="Poste de pilotage"></button>
+              <button type="button" class="moana-dot" data-index="2" aria-label="Banquette avant"></button>
+            </div>
+
+            <button type="button" class="moana-nav-btn moana-nav-prev" id="moana-prev" aria-label="Photo précédente">‹</button>
+            <button type="button" class="moana-nav-btn moana-nav-next" id="moana-next" aria-label="Photo suivante">›</button>
+
+            <div class="moana-caption tabular">
+              <span>Départ Mamoudzou · Petite&#8209;Terre · Bambo&#8209;Est</span>
+              <strong>150&nbsp;€ ½&nbsp;j. · 300&nbsp;€ journée</strong>
             </div>
           </div>
 
@@ -4348,22 +4405,44 @@
       });
     });
 
-    // 3b. Moana 3-Photo Gallery Switcher
-    const moanaMainImg = document.getElementById("moana-main-img");
-    const moanaThumbs = document.querySelectorAll(".moana-thumb");
-    if (moanaMainImg && moanaThumbs.length) {
-      moanaThumbs.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          moanaThumbs.forEach((b) => b.classList.toggle("active", b === btn));
-          moanaMainImg.style.opacity = "0.25";
-          setTimeout(() => {
-            moanaMainImg.src = btn.dataset.src;
-            moanaMainImg.alt = btn.dataset.alt || moanaMainImg.alt;
-            moanaMainImg.style.objectPosition = btn.dataset.pos || "center 50%";
-            moanaMainImg.style.opacity = "1";
-          }, 120);
-        });
-      });
+    // 3b. Moana Horizontal Swipe & Arrow Carousel
+    const moanaTrack = document.getElementById("moana-track");
+    const moanaSlides = document.querySelectorAll(".moana-slide");
+    const moanaDots = document.querySelectorAll(".moana-dot");
+    const moanaViewLabel = document.getElementById("moana-view-label");
+    const moanaPrev = document.getElementById("moana-prev");
+    const moanaNext = document.getElementById("moana-next");
+
+    if (moanaTrack && moanaSlides.length) {
+      let moanaIdx = 0;
+
+      function syncMoanaUI(idx) {
+        moanaIdx = idx;
+        moanaDots.forEach((d, i) => d.classList.toggle("active", i === idx));
+        if (moanaViewLabel && moanaSlides[idx]) {
+          moanaViewLabel.textContent = moanaSlides[idx].dataset.view || "";
+        }
+      }
+
+      function goMoanaSlide(idx) {
+        const next = (idx + moanaSlides.length) % moanaSlides.length;
+        moanaTrack.scrollTo({ left: next * moanaTrack.clientWidth, behavior: "smooth" });
+        syncMoanaUI(next);
+      }
+
+      if (moanaPrev) moanaPrev.addEventListener("click", () => goMoanaSlide(moanaIdx - 1));
+      if (moanaNext) moanaNext.addEventListener("click", () => goMoanaSlide(moanaIdx + 1));
+      moanaDots.forEach((d, i) => d.addEventListener("click", () => goMoanaSlide(i)));
+
+      let moanaScrollTimer = null;
+      moanaTrack.addEventListener("scroll", () => {
+        clearTimeout(moanaScrollTimer);
+        moanaScrollTimer = setTimeout(() => {
+          const w = moanaTrack.clientWidth || 1;
+          const idx = Math.round(moanaTrack.scrollLeft / w);
+          if (idx >= 0 && idx < moanaSlides.length) syncMoanaUI(idx);
+        }, 60);
+      }, { passive: true });
     }
 
     // 3b. Mobile Permis Stepper Tabs (01 / 02 / 03)
