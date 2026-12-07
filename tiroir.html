@@ -725,7 +725,13 @@
     .permis-media-stack {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
+    }
+
+    .permis-media-duo {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
 
     .editorial-photo {
@@ -734,7 +740,11 @@
       overflow: hidden;
       background: var(--navy);
       border: 1px solid var(--border);
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 4 / 3;
+    }
+
+    .permis-media-duo .editorial-photo {
+      aspect-ratio: 4 / 4.3;
     }
 
     .editorial-photo img {
@@ -745,12 +755,20 @@
       transition: transform 0.55s ease;
     }
 
-    .editorial-photo.photo-eleves {
-      aspect-ratio: 4 / 3;
+    .editorial-photo.photo-eleves img {
+      object-position: center 36%;
     }
 
-    .editorial-photo.photo-eleves img {
-      object-position: center 44%;
+    .permis-media-duo .editorial-photo figcaption {
+      padding: 28px 12px 10px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      font-size: 12px;
+    }
+
+    .permis-media-duo .editorial-photo figcaption span {
+      font-size: 10px;
     }
 
     .editorial-photo:hover img {
@@ -3479,23 +3497,33 @@
             </details>
           </div>
 
-          <!-- Right: Two Authentic Action Photos (Students on Boat + Jet-Ski in Lagoon) -->
+          <!-- Right: 1+2 Editorial Photo Mosaic (Helm in Lagoon + Students with Ben + Jet-Ski) -->
           <div class="permis-media-stack">
-            <figure class="editorial-photo photo-eleves">
-              <img src="assets/formation-eleves-reel.jpg" alt="Ben Razaka Clément accompagnant ses élèves à la barre sur le bateau dans le lagon de Mayotte" />
-              <figcaption>
-                Pratique à la barre en mer
-                <span>En petit groupe</span>
-              </figcaption>
-            </figure>
-
-            <figure class="editorial-photo photo-eleves">
+            <figure class="editorial-photo">
               <img src="assets/navigation-lagon-barre.jpg" style="object-position: center 42%;" alt="Navigatrice souriante à la barre dans le lagon de Mayotte" />
               <figcaption>
                 Autonome à la barre en mer
                 <span>Jusqu’à 6 milles</span>
               </figcaption>
             </figure>
+
+            <div class="permis-media-duo">
+              <figure class="editorial-photo photo-eleves">
+                <img src="assets/formation-eleves-reel.jpg" alt="Ben Razaka Clément accompagnant ses élèves à la barre sur le bateau dans le lagon de Mayotte" />
+                <figcaption>
+                  Pratique en petit groupe
+                  <span>Avec Ben à bord</span>
+                </figcaption>
+              </figure>
+
+              <figure class="editorial-photo">
+                <img src="assets/preview-jetski-lagon.jpg" style="object-position: center 45%;" alt="Navigation en jet-ski dans le lagon turquoise de Mayotte" />
+                <figcaption>
+                  Jet-ski (VNM) inclus
+                  <span>Puissance illimitée</span>
+                </figcaption>
+              </figure>
+            </div>
           </div>
         </div>
 
