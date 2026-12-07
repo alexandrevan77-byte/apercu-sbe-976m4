@@ -81,7 +81,7 @@
     </header>
     <main class="stage" id="stage">
       <div class="frame-shell">
-        <iframe id="preview-frame" src="index.html?v=2" title="Aperçu Sud Bateau École"></iframe>
+        <iframe id="preview-frame" src="about:blank" title="Aperçu Sud Bateau École"></iframe>
       </div>
     </main>
   </div>
@@ -110,6 +110,7 @@
 
     btnDesktop.addEventListener("click", () => setDevice("desktop"));
     btnMobile.addEventListener("click", () => setDevice("mobile"));
+    loadFrame();
 
     pageBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
