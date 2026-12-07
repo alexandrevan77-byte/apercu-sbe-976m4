@@ -379,7 +379,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 50%;
+      object-position: 60% 58%;
     }
 
     .hero-scrim {
@@ -387,10 +387,26 @@
       inset: 0;
       background: linear-gradient(
         102deg,
-        rgba(5, 19, 32, 0.88) 0%,
-        rgba(5, 19, 32, 0.56) 50%,
-        rgba(5, 19, 32, 0.34) 100%
+        rgba(5, 19, 32, 0.78) 0%,
+        rgba(5, 19, 32, 0.44) 48%,
+        rgba(5, 19, 32, 0.14) 100%
       );
+    }
+
+    @media (max-width: 980px) {
+      .hero-bg {
+        object-position: 68% 72%;
+      }
+
+      .hero-scrim {
+        background: linear-gradient(
+          180deg,
+          rgba(5, 19, 32, 0.72) 0%,
+          rgba(5, 19, 32, 0.46) 44%,
+          rgba(5, 19, 32, 0.14) 74%,
+          rgba(5, 19, 32, 0.52) 100%
+        );
+      }
     }
 
     .hero-grid {
@@ -3283,7 +3299,7 @@
 
     <!-- Cinematic Hero + Interactive Booking Configurator -->
     <section class="hero" id="top">
-      <img src="assets/hero-mayotte-lagon.jpg?v=4" alt="Îlot Bambo et bateau Moana dans le lagon turquoise de Mayotte" class="hero-bg" />
+      <img src="assets/hero-mayotte-lagon.jpg?v=5" alt="Îlot Bambo et bateau Moana dans le lagon turquoise de Mayotte" class="hero-bg" />
       <div class="hero-scrim"></div>
       <div class="container hero-grid">
         <div>
